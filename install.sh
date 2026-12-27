@@ -98,6 +98,8 @@ link_configs() {
 }
 
 install_vim_config() {
+# Parrot's own version of this file has errors that break ~/.vim
+  echo 'runtime! debian.vim' | sudo tee /etc/vim/vimrc >/dev/null
   if [[ $(git -C ~/.vim remote get-url origin 2>/dev/null) == *Waresec2/vim_config* ]]; then
     git -C ~/.vim pull --ff-only ||
       die "couldn't update ~/.vim. Sort out the git error above, then run this again."
@@ -108,9 +110,6 @@ install_vim_config() {
   GIT_TERMINAL_PROMPT=0 git clone "$VIM_REPO" ~/.vim ||
     die "couldn't clone $VIM_REPO. Make sure it is public, then run this again."
 }
-
-# Parrot's own version of this file has errors that break ~/.vim
-echo 'runtime! debian.vim' | sudo tee /etc/vim/vimrc >/dev/null
 
 install_nerd_font() {
   local archive=$FONT_DIR/JetBrainsMono.tar.xz
