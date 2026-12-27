@@ -8,7 +8,7 @@ As your normal user, not root:
 
 ```bash
 sudo apt update && sudo apt install -y git
-git clone https://github.com/Waresec2/parrot-dotfiles ~/parrot-dotfiles
+git clone https://github.com/Waresec2/parrotOS-dotfiles ~/parrot-dotfiles
 ~/parrot-dotfiles/install.sh
 ```
 
@@ -47,7 +47,7 @@ has a `mode "vm"` block.
 
 ```bash
 sudo dnf install jq
-git clone https://github.com/Waresec2/parrot-dotfiles ~/parrot-dotfiles
+git clone https://github.com/Waresec2/parrotOS-dotfiles ~/parrot-dotfiles
 cp ~/parrot-dotfiles/fedora-host/* ~/dotfiles/i3/.config/i3/
 echo 'include ~/.config/i3/vm-mode.conf' >> ~/dotfiles/i3/.config/i3/config
 cd ~/dotfiles && stow -R i3
