@@ -1,0 +1,129 @@
+# i3 config for Parrot OS 7 (i3 4.24). Same keys as my Fedora machines.
+# Docs:  https://i3wm.org/docs/userguide.html
+# Check: i3 -C
+
+set $mod Mod4
+
+# --- Look ---------------------------------------------------------------
+font pango:Inter 11
+default_border pixel 4
+default_floating_border pixel 4
+gaps inner 8
+
+# class         border  backgr. text    indicator child_border
+client.focused  #f4a297 #f4a297 #ffffff #d9665e   #f4a297
+
+# --- Autostart ----------------------------------------------------------
+exec --no-startup-id ~/.config/i3/display.sh
+# Runs /etc/xdg/autostart and ~/.config/autostart: nm-applet, lxpolkit, picom,
+# blueman, and spice-vdagent in VMs. Don't start those here too.
+exec --no-startup-id dex --autostart --environment i3
+# Started here so notifications don't go to KDE's service, which isn't running
+exec --no-startup-id dunst
+# Lock the screen before suspend and on `loginctl lock-session`
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+exec_always --no-startup-id autotiling
+exec_always --no-startup-id ~/.config/polybar/launch.sh
+# Optional: the background stays black if this file doesn't exist
+exec_always --no-startup-id feh --no-fehbg --bg-fill ~/media/wallpapers/wallhaven-d8vvlo_2560x1440.png
+
+# --- Programs -----------------------------------------------------------
+bindsym $mod+Return exec alacritty
+# rofi doesn't read the text scale in ~/.Xresources by itself
+set_from_resource $dpi Xft.dpi 96
+bindsym $mod+d exec --no-startup-id rofi -show drun -dpi $dpi
+bindsym $mod+Shift+q kill
+
+# --- Screen -------------------------------------------------------------
+bindsym $mod+Escape exec --no-startup-id loginctl lock-session
+# Refit after plugging in a monitor or resizing a VM window
+bindsym $mod+Shift+d exec --no-startup-id ~/.config/i3/display.sh
+# Drag a box, screenshot goes to the clipboard
+bindsym Print exec --no-startup-id maim --select | xclip -selection clipboard -t image/png
+
+# --- Volume -------------------------------------------------------------
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10%
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10%
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+# --- Windows ------------------------------------------------------------
+# Drag with $mod held, or by the title bar
+floating_modifier $mod
+tiling_drag modifier titlebar
+
+for_window [class="(?i)pavucontrol"] floating enable
+for_window [class="(?i)blueman-manager"] floating enable
+
+# Left and Right are bound in laptop.conf and vm.conf
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+
+bindsym $mod+f fullscreen toggle
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+# --- Workspaces ---------------------------------------------------------
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+# --- Resize mode --------------------------------------------------------
+mode "resize" {
+        bindsym h resize shrink width 10 px or 10 ppt
+        bindsym j resize grow height 10 px or 10 ppt
+        bindsym k resize shrink height 10 px or 10 ppt
+        bindsym l resize grow width 10 px or 10 ppt
+
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# --- i3 itself ----------------------------------------------------------
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec --no-startup-id "i3-nagbar -t warning -m 'Exit i3? This ends your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
+
+# --- Laptop or VM -------------------------------------------------------
+# Loads vm.conf inside a virtual machine and laptop.conf on real hardware.
+# They bind Super+Left/Right, the only keys that differ between the two.
+include ~/.config/i3/`systemd-detect-virt --vm --quiet && echo vm || echo laptop`.conf

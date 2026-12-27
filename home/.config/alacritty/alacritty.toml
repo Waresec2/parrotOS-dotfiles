@@ -1,0 +1,71 @@
+# Alacritty 0.15. Docs: https://alacritty.org/config-alacritty.html
+
+[general]
+# Optional per-machine settings, such as a font size. Not in the repo.
+import = ["~/.config/alacritty/local.toml"]
+
+[window]
+padding = { x = 10, y = 9 }
+dynamic_padding = true
+opacity = 0.9
+
+[scrolling]
+history = 10000
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[selection]
+save_to_clipboard = true
+
+[mouse]
+hide_when_typing = true
+
+[cursor]
+style = { shape = "Block", blinking = "Off" }
+
+# racehud colours
+[colors.primary]
+background = "#181818"
+foreground = "#ede4dd"
+
+[colors.cursor]
+text   = "#181818"
+cursor = "#edbaa7"
+
+[colors.selection]
+text       = "CellForeground"
+background = "#404538"
+
+[colors.search]
+matches       = { foreground = "#181818", background = "#98a485" }
+focused_match = { foreground = "#181818", background = "#eba57b" }
+
+[colors.hints]
+start = { foreground = "#181818", background = "#eace8c" }
+end   = { foreground = "#181818", background = "#f4a297" }
+
+[colors.footer_bar]
+foreground = "#181818"
+background = "#cccfc6"
+
+[colors.normal]
+black   = "#34332f"
+red     = "#f4a297"
+green   = "#acd19a"
+yellow  = "#eace8c"
+blue    = "#91bff0"
+magenta = "#e3a8d5"
+cyan    = "#8dd2d7"
+white   = "#cccfc6"
+
+[colors.bright]
+black   = "#929889"
+red     = "#fbc6be"
+green   = "#cbe9be"
+yellow  = "#fae4b1"
+blue    = "#b7d8fb"
+magenta = "#f2c6e7"
+cyan    = "#b4eaee"
+white   = "#f9f4f0"

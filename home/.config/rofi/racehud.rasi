@@ -1,0 +1,80 @@
+/* racehud theme for rofi. Docs: man rofi-theme */
+
+* {
+    /* Dark text on coloured bars, then the panel: the terminal colour at 90% */
+    ink:    #181818;
+    panel:  #181818e6;
+
+    /* Dividers and messages, text, the selected mode button, secondary text */
+    line:   #2d2f29;
+    fg:     #ede4dd;
+    fog:    #cccfc6;
+    mist:   #929889;
+
+    /* Selection, stripe and prompt, urgent, active */
+    peach:  #edbaa7;
+    orange: #eba57b;
+    coral:  #f4a297;
+    blue:   #91bff0;
+
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    width:            40%;
+    padding:          16px 20px;
+    background-color: @panel;
+    /* Stripe down the left edge, like ▌ in the prompt */
+    border:           0 0 0 4px;
+    border-color:     @orange;
+}
+
+mainbox {
+    spacing:  12px;
+    children: [ inputbar, message, listview, mode-switcher ];
+}
+
+/* --- Top bar:  Apps ╱ search…                 12/80 ------------------- */
+inputbar {
+    spacing:      10px;
+    padding:      0 0 10px 0;
+    border:       0 0 1px 0;
+    border-color: @line;
+    children:     [ prompt, textbox-prompt-colon, entry, num-filtered-rows, textbox-num-sep, num-rows ];
+}
+prompt               { text-color: @orange; font: "JetBrainsMono Nerd Font Bold 11"; }
+textbox-prompt-colon { str: "╱"; expand: false; text-color: @mist; }
+entry                { placeholder: "Search…"; placeholder-color: @mist; cursor: text; }
+num-filtered-rows,
+textbox-num-sep,
+num-rows             { expand: false; text-color: @mist; }
+
+/* --- Results ----------------------------------------------------------- */
+listview {
+    lines:        8;
+    spacing:      4px;
+    fixed-height: true;
+    scrollbar:    false;
+}
+element {
+    padding: 6px 10px;
+    spacing: 10px;
+    cursor:  pointer;
+}
+element normal.normal,   element alternate.normal   { text-color: @fg; }
+element normal.urgent,   element alternate.urgent   { text-color: @coral; }
+element normal.active,   element alternate.active   { text-color: @blue; }
+element selected.normal  { background-color: @peach; text-color: @ink; }
+element selected.urgent  { background-color: @coral; text-color: @ink; }
+element selected.active  { background-color: @blue;  text-color: @ink; }
+
+element-icon { size: 1.2em; cursor: inherit; }
+element-text { text-color: inherit; highlight: bold underline; cursor: inherit; vertical-align: 0.5; }
+
+/* --- Errors / messages, and the Apps · Run · Windows switcher ---------- */
+message  { padding: 8px 10px; background-color: @line; }
+textbox  { text-color: @fg; }
+mode-switcher   { spacing: 8px; }
+button          { padding: 4px 10px; text-color: @mist; cursor: pointer; }
+button selected { background-color: @fog; text-color: @ink; }

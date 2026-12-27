@@ -1,0 +1,7 @@
+# Overrides Debian's entry, which would add a second Bluetooth icon in KDE
+[Desktop Entry]
+Type=Application
+Name=Blueman Applet
+TryExec=blueman-applet
+Exec=blueman-applet
+NotShowIn=KDE;

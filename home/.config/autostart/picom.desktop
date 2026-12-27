@@ -1,0 +1,7 @@
+# Overrides Debian's entry, which would start picom in KDE too
+[Desktop Entry]
+Type=Application
+Name=picom
+TryExec=picom
+Exec=picom
+NotShowIn=KDE;

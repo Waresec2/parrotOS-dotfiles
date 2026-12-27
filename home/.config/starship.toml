@@ -1,0 +1,66 @@
+# Starship prompt in racehud colours. Docs: https://starship.rs/config/
+
+[username]
+show_always = true
+style_user = "bold fg:#cccfc6"
+style_root = "bold fg:#f4a297"
+format = "[▌ ](fg:#eba57b)[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bold fg:#cccfc6"
+format = "[@$hostname]($style) "
+
+[directory]
+style = "bold fg:#edbaa7"
+truncation_symbol = "…/"
+read_only = " \U000F033E"
+read_only_style = "fg:#f4a297"
+format = "[╱](fg:#929889) [$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = "\uE0A0 "
+style = "bold fg:#f4a297"
+format = "[╱](fg:#929889) [$symbol$branch(:$remote_branch)]($style) "
+
+# --- Toolchains: shown only inside matching projects ---------------------
+[package]
+symbol = "\U000F03D7 "
+style = "fg:#eace8c"
+format = "[is](fg:#929889) [$symbol$version]($style) "
+
+[python]
+symbol = "\uE235 "
+style = "fg:#eace8c"
+format = '[via](fg:#929889) [${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+
+[rust]
+symbol = "\uE7A8 "
+style = "fg:#eace8c"
+format = "[via](fg:#929889) [$symbol($version )]($style)"
+
+[c]
+symbol = "\uE61E "
+style = "fg:#eace8c"
+format = "[via](fg:#929889) [$symbol($version(-$name) )]($style)"
+
+# --- Feedback -----------------------------------------------------------
+[git_status]
+style = "bold fg:#eba57b"
+deleted = "✗"
+
+[git_state]
+style = "bold fg:#eba57b"
+
+[cmd_duration]
+style = "bold fg:#eba57b"
+format = "[\U000F04C5 $duration]($style) "
+
+[status]
+disabled = false
+symbol = "✗ "
+style = "bold fg:#f4a297"
+
+[character]
+success_symbol = "[❯](bold fg:#98a485)"
+error_symbol = "[❯](bold fg:#f4a297)"
