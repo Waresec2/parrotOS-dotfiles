@@ -2,10 +2,15 @@
 #
 # Start Polybar, replacing any running copy. i3 runs this at login and restart.
 
-pkill -u "$UID" -x polybar
-while pgrep -u "$UID" -x polybar >/dev/null; do
-  sleep 0.2
-done
+if pgrep -u "$UID" -x polybar >/dev/null; then
+  pkill -u "$UID" -x polybar
+  while pgrep -u "$UID" -x polybar >/dev/null; do
+    sleep 0.2
+  done
+  # Let the tray apps rebuild their icons first. Otherwise Polybar can dock one
+  # that is about to vanish, fail, and leave icons over the workspace numbers.
+  sleep 1
+fi
 
 if systemd-detect-virt --vm --quiet; then
   bar=vm

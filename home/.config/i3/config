@@ -25,7 +25,7 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 exec_always --no-startup-id autotiling
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 # Optional: the background stays black if this file doesn't exist
-exec_always --no-startup-id feh --no-fehbg --bg-fill ~/media/wallpapers/wallhaven-d8vvlo_2560x1440.png
+exec_always --no-startup-id feh --no-fehbg --bg-fill ~/media/wallpapers/wallhaven-d8vvlo_2560x1600.png
 
 # --- Programs -----------------------------------------------------------
 bindsym $mod+Return exec alacritty

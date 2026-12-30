@@ -32,3 +32,7 @@ eval "$(starship init zsh)"
 # Plugins. Syntax highlighting has to be loaded last.
 source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# LightDM never reads .zprofile, so add sbin here too. -U removes duplicates.
+typeset -U path
+path=(~/.local/bin /usr/local/sbin /usr/sbin /sbin $path)
