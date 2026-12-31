@@ -22,7 +22,7 @@ readonly PACKAGES=(
   # Terminal, launcher, bar, wallpaper
   alacritty rofi polybar feh
   # Screenshots and volume
-  maim xclip pavucontrol pulseaudio-utils
+  maim xclip pavucontrol pulseaudio-utils wireplumber
   # Shell
   zsh zsh-autosuggestions zsh-syntax-highlighting starship
   # Vim with clipboard support, then what its plugins and this script call
