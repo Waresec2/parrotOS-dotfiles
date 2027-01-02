@@ -24,7 +24,7 @@ exec --no-startup-id dunst
 exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 exec_always --no-startup-id autotiling
 exec_always --no-startup-id ~/.config/polybar/launch.sh
-# Optional: the background stays black if this file doesn't exist
+# Linked from the repo by install.sh. The background stays black if it's missing
 exec_always --no-startup-id feh --no-fehbg --bg-fill ~/media/wallpapers/wallhaven-d8vvlo_2560x1600.png
 
 # --- Programs -----------------------------------------------------------

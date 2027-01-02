@@ -69,7 +69,7 @@ Vim comes from [vim_config](https://github.com/Waresec2/vim_config), cloned to
 
 ## Settings for one machine
 
-These aren't in the repo:
+Change these if a machine needs it:
 
 - **Text too small:** put `Xft.dpi: 120` in `~/.Xresources` and log in again.
 - **Terminal font size:** put this in `~/.config/alacritty/local.toml`:
@@ -77,7 +77,8 @@ These aren't in the repo:
   [font]
   size = 13
   ```
-- **Wallpaper:** copy it to `~/media/wallpapers/`. The filename is in `i3/config`.
+- **Wallpaper:** the default is in `home/media/wallpapers/`. To use another, put it in
+  `~/media/wallpapers/` and change the filename in `i3/config`.
 
 ## Update
 
