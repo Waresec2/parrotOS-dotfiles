@@ -23,7 +23,30 @@ sync_mode() {
   fi
 }
 
+# i3 starts this again on every reload (exec_always), so stop the copy an
+# earlier start left running. The lock keeps two quick reloads from racing.
+stop_old_copy() {
+  local pidfile=${XDG_RUNTIME_DIR:-/tmp}/i3-vm-keys.pid old
+  exec 9>>"$pidfile.lock"
+  flock 9
+  old=$(cat "$pidfile" 2>/dev/null)
+  # Check the name too, in case the old number now belongs to something else
+  if [[ $old =~ ^[0-9]+$ && $old != "$$" &&
+    $(ps -o args= -p "$old" 2>/dev/null) == *vm-keys.sh* ]]; then
+    kill "$old"
+  fi
+  echo "$$" >"$pidfile"
+  exec 9>&-
+}
+
+stop_old_copy
+exec 3< <(i3-msg -t subscribe -m '["window", "workspace"]')
+listener=$!
+# Stop the listener with this script, or it would be left running
+trap 'kill "$listener" 2>/dev/null' EXIT
+trap 'exit 0' TERM INT HUP
+
 sync_mode
-while read -r _; do
+while read -r _ <&3; do
   sync_mode
-done < <(i3-msg -t subscribe -m '["window", "workspace"]')
+done
