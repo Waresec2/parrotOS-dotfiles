@@ -56,20 +56,23 @@ tiling_drag modifier titlebar
 for_window [class="(?i)pavucontrol"] floating enable
 for_window [class="(?i)blueman-manager"] floating enable
 
-# Left and Right are bound in laptop.conf and vm.conf
 bindsym $mod+h focus left
 bindsym $mod+j focus down
 bindsym $mod+k focus up
 bindsym $mod+l focus right
+bindsym $mod+Left focus left
 bindsym $mod+Down focus down
 bindsym $mod+Up focus up
+bindsym $mod+Right focus right
 
 bindsym $mod+Shift+h move left
 bindsym $mod+Shift+j move down
 bindsym $mod+Shift+k move up
 bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
 bindsym $mod+Shift+Down move down
 bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
 
 bindsym $mod+f fullscreen toggle
 bindsym $mod+w layout tabbed
@@ -123,8 +126,3 @@ bindsym $mod+r mode "resize"
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
 bindsym $mod+Shift+e exec --no-startup-id "i3-nagbar -t warning -m 'Exit i3? This ends your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
-
-# --- Laptop or VM -------------------------------------------------------
-# Loads vm.conf inside a virtual machine and laptop.conf on real hardware.
-# They bind Super+Left/Right, the only keys that differ between the two.
-include ~/.config/i3/`systemd-detect-virt --vm --quiet && echo vm || echo laptop`.conf

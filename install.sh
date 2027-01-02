@@ -32,8 +32,6 @@ readonly PACKAGES=(
 )
 # Blur and Bluetooth, for real hardware only
 readonly LAPTOP_PACKAGES=(picom blueman)
-# jq reads the current workspace for the workspace keys in VMs
-readonly VM_PACKAGES=(jq)
 # Shared clipboard and automatic resizing under virt-manager
 readonly KVM_PACKAGES=(spice-vdagent)
 
@@ -73,8 +71,7 @@ install_packages() {
   local packages=("${PACKAGES[@]}")
   case "$(systemd-detect-virt --vm)" in
     none) packages+=("${LAPTOP_PACKAGES[@]}") ;;
-    kvm | qemu) packages+=("${VM_PACKAGES[@]}" "${KVM_PACKAGES[@]}") ;;
-    *) packages+=("${VM_PACKAGES[@]}") ;;
+    kvm | qemu) packages+=("${KVM_PACKAGES[@]}") ;;
   esac
   sudo apt-get update
   # --no-remove: stop rather than uninstall anything Parrot came with

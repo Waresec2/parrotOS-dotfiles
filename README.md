@@ -27,7 +27,7 @@ If a step fails, it stops and says why. Fix that and run it again.
 | Super+Shift+q | close window |
 | Super+1 to 0 | go to workspace (add Shift to move the window there) |
 | Super+h/j/k/l | focus left/down/up/right (add Shift to move the window) |
-| Super+arrows | same as h/j/k/l. In a VM, Left/Right switch workspaces 1-4 instead |
+| Super+arrows | same as h/j/k/l |
 | Super+f / w / e | fullscreen / tabs / split |
 | Super+Space | switch focus between tiled and floating (add Shift to float a window) |
 | Super+r | resize mode, Esc to leave |
@@ -38,31 +38,24 @@ If a step fails, it stops and says why. Fix that and run it again.
 
 ## VMs
 
-On the Fedora host, i3 catches Super shortcuts before the VM sees them. The
-files in `fedora-host/` fix that: while a VM window is focused, Fedora keeps
-only Super+number and PrtSc, and the VM gets the rest.
+In virt-manager the VM takes the keyboard while its window has focus and the
+pointer is over it, so every shortcut, Super+number included, works in the VM.
 
-Set it up once in the Fedora dotfiles. Skip this if the i3 config there already
-has a `mode "vm"` block.
+- **Ctrl+Alt** (press and let go) hands the keyboard back to Fedora. Press your
+  Fedora shortcut next, before you move the mouse: moving it over the VM takes
+  the keyboard again. Moving the pointer off the VM's window also hands it back.
+- For fullscreen, give the VM its own Fedora workspace and use Fedora's
+  Super+f. Leave it with Ctrl+Alt, then Super+f. Skip virt-manager's own
+  fullscreen.
 
-```bash
-sudo dnf install jq
-git clone https://github.com/Waresec2/parrotOS-dotfiles ~/parrot-dotfiles
-cp ~/parrot-dotfiles/fedora-host/* ~/dotfiles/i3/.config/i3/
-echo 'include ~/.config/i3/vm-mode.conf' >> ~/dotfiles/i3/.config/i3/config
-cd ~/dotfiles && stow -R i3
-i3 -C && i3-msg restart
-```
-
-It also needs `export SPICE_NOGRAB=1` in Fedora's `.zprofile`.
+On the Fedora host, `SPICE_NOGRAB` must not be set, or the VM never takes the
+keyboard.
 
 ## Layout
 
 `home/` mirrors `~`. The installer links every file in it to the same place, so
 adding a config means adding a file and running `install.sh` again. Packages
 are listed at the top of `install.sh`.
-
-`i3/config` loads `laptop.conf` on real hardware and `vm.conf` in a VM.
 
 Vim comes from [vim_config](https://github.com/Waresec2/vim_config), cloned to
 `~/.vim`.
